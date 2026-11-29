@@ -59,6 +59,9 @@ class BrandingForm(forms.Form):
 @require_http_methods(["GET", "POST"])
 def site_admin_branding(request):
     if request.method == "POST" and request.POST.get("action") == "reset":
+        if request.POST.get("confirm_reset") != "yes":
+            messages.error(request, "Confirm restoration before resetting branding.")
+            return redirect("site_admin_branding")
         SiteBranding.objects.filter(pk=1).delete()
         messages.success(request, "Deployment branding defaults restored.")
         return redirect("site_admin_branding")
