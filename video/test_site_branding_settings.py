@@ -30,7 +30,7 @@ class SiteBrandingSettingsTests(TestCase):
         self.client.logout()
         self.assertContains(self.client.get(reverse("login")), "Acme Portal")
         self.client.force_login(self.staff)
-        self.assertRedirects(self.client.post(self.url, {"action": "reset"}), self.url)
+        self.assertRedirects(self.client.post(self.url, {"action": "reset", "confirm_reset": "yes"}), self.url)
         self.assertFalse(SiteBranding.objects.exists())
 
     @override_settings(PRIVATE_PORTAL=True)
@@ -51,4 +51,22 @@ class SiteBrandingSettingsTests(TestCase):
         self.client.force_login(self.staff)
         response = self.client.post(self.url, {**self.data, "logo": SimpleUploadedFile("logo.svg", b"<svg/>", content_type="image/svg+xml")})
         self.assertEqual(response.status_code, 400)
+        self.assertFalse(SiteBranding.objects.exists())
+
+    def test_preview_and_save_feedback(self):
+        self.client.force_login(self.staff)
+        response = self.client.post(self.url, self.data, follow=True)
+        self.assertContains(response, "Branding saved. Your changes are now live.")
+        self.assertContains(response, "Current branding")
+        self.assertContains(response, "Custom settings")
+        self.assertContains(response, "Training library")
+
+    def test_reset_requires_explicit_confirmation(self):
+        self.client.force_login(self.staff)
+        self.client.post(self.url, self.data)
+        response = self.client.post(self.url, {"action": "reset"}, follow=True)
+        self.assertContains(response, "Confirm restoration before resetting branding.")
+        self.assertTrue(SiteBranding.objects.filter(pk=1).exists())
+        response = self.client.post(self.url, {"action": "reset", "confirm_reset": "yes"}, follow=True)
+        self.assertContains(response, "Deployment branding defaults restored.")
         self.assertFalse(SiteBranding.objects.exists())
