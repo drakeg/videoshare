@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Site Settings · {{ brand_site_name }}{% endblock %}
+{% block content %}
+<header class="page-header"><div><p class="eyebrow">Site administration / Appearance</p><h1>Site Settings</h1><p>Change the public identity of your portal. Saved changes apply immediately.</p></div><a class="btn btn-outline-secondary" href="{% url 'site_admin_dashboard' %}">Back to administration</a></header>
+<form class="form-panel" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="form-actions"><button type="submit" class="btn btn-primary">Save branding</button></div>
+</form>
+<form class="form-panel mt-3" method="post">
+    {% csrf_token %}
+    <p>Restore the deployment defaults for all branding fields and images.</p>
+    <button class="btn btn-outline-danger" type="submit" name="action" value="reset">Restore deployment defaults</button>
+</form>
+{% endblock %}
