@@ -246,3 +246,18 @@ class Notification(models.Model):
     class Meta: ordering=["-created_at","-pk"]
     @property
     def is_read(self): return self.read_at is not None
+
+
+class SiteBranding(models.Model):
+    """One deployment-wide branding override; image bytes are bounded PNGs."""
+    id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
+    site_name = models.CharField(max_length=120)
+    tagline = models.CharField(max_length=240)
+    headline = models.CharField(max_length=240)
+    subtitle = models.CharField(max_length=500)
+    logo = models.BinaryField(blank=True, default=bytes, editable=False)
+    favicon = models.BinaryField(blank=True, default=bytes, editable=False)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [models.CheckConstraint(condition=Q(id=1), name="single_site_branding")]
