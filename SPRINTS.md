@@ -137,4 +137,4 @@ Centralize permission-aware creator navigation, extend it to audience, trash, up
 
 ## Current sprint — Customer branding assets
 
-Optional local static customer logo and favicon settings, safe path validation, default identity fallback, operator instructions and rendering regression tests. See `docs/customer-brand-assets.md`. CI and manual visual QA pending.
+Staff-only Site Settings with database-backed text and bounded raster image uploads, reset to deployment defaults, private-login asset delivery, optional environment defaults, and regression coverage. See `docs/customer-brand-assets.md`. CI and manual visual QA pending.
