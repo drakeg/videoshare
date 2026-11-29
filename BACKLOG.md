@@ -26,7 +26,7 @@
 | P2 | Watch-next topic relevance | Improve related-video discovery across channels | Delivered in PR #305 |
 | P1 | Creator workspace refresh | Reduce creator navigation and library scanning friction | Delivered in PR #306; visual QA pending |
 | P1 | Extend creator workspace | Consistent navigation across audience, recovery and upload | Delivered in PR #307; visual QA pending |
-| P1 | Configurable customer logo and favicon | Improve white-label deployment branding without code changes | Awaiting CI and visual QA |
+| P1 | Browser-managed site branding | Let staff manage text and images without console access | Awaiting CI and visual QA |
 
 ## Prioritization rules
 
