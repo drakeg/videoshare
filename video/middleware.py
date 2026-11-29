@@ -5,6 +5,7 @@ from django.urls import Resolver404, resolve, reverse
 
 PUBLIC_AUTH_URL_NAMES = {
     "login",
+    "brand_asset",
     "register",
     "password_reset",
     "password_reset_done",
