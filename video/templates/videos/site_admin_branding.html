@@ -3,7 +3,7 @@
 {% block title %}Site Settings · {{ brand_site_name }}{% endblock %}
 {% block content %}
 <header class="page-header"><div><p class="eyebrow">Site administration / Appearance</p><h1>Site Settings</h1><p>Change the public identity of your portal. Saved changes apply immediately.</p></div><a class="btn btn-outline-secondary" href="{% url 'site_admin_dashboard' %}">Back to administration</a></header>
-{% for message in messages %}<div class="alert alert-success" role="status">{{ message }}</div>{% endfor %}
+{% for message in messages %}<div class="alert {% if message.level_tag == 'error' %}alert-danger{% else %}alert-success{% endif %}" role="status">{{ message }}</div>{% endfor %}
 <section class="surface-card mb-4" aria-labelledby="branding-preview-heading">
     <div class="section-heading"><h2 id="branding-preview-heading">Current branding</h2><span>{% if has_branding_override %}Custom settings{% else %}Deployment defaults{% endif %}</span></div>
     <p class="text-muted">This is the saved appearance visitors currently see. Save changes below to update it.</p>
