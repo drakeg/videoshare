@@ -1,3 +1,11 @@
+# Site Settings — customer branding
+
+Staff can open Site Administration → Site Settings to change the site name, tagline, homepage headline and description, and upload a logo or favicon. Save applies immediately. Restore deployment defaults removes the database override. Individual image reset uses the configured deployment asset (or the built-in identity).
+
+PNG, JPEG and WebP uploads are limited to 2 MB and 4 megapixels, decoded and re-encoded as PNG at a maximum of 256×256 for logos or 64×64 for favicons. Images are stored in the database and served from a dedicated public endpoint so signed-out private portal users can see them. Never upload confidential images. No external URL or SVG upload support.
+
+Existing environment variables are optional installation defaults. Database overrides take precedence. Back up the database to preserve branding. Run normal migrations on deployment.
+
 # Customer branding assets
 
 Optional deployment settings allow each independent VideoShare installation to use its own logo and favicon without template changes.
