@@ -1,15 +1,31 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}Site Settings · {{ brand_site_name }}{% endblock %}
 {% block content %}
 <header class="page-header"><div><p class="eyebrow">Site administration / Appearance</p><h1>Site Settings</h1><p>Change the public identity of your portal. Saved changes apply immediately.</p></div><a class="btn btn-outline-secondary" href="{% url 'site_admin_dashboard' %}">Back to administration</a></header>
+{% for message in messages %}<div class="alert alert-success" role="status">{{ message }}</div>{% endfor %}
+<section class="surface-card mb-4" aria-labelledby="branding-preview-heading">
+    <div class="section-heading"><h2 id="branding-preview-heading">Current branding</h2><span>{% if has_branding_override %}Custom settings{% else %}Deployment defaults{% endif %}</span></div>
+    <p class="text-muted">This is the saved appearance visitors currently see. Save changes below to update it.</p>
+    <div class="branding-preview-header">
+        {% if brand_logo_url %}<img class="brand-logo" src="{{ brand_logo_url }}" alt="" width="40" height="40">{% elif brand_logo %}<img class="brand-logo" src="{% static brand_logo %}" alt="" width="40" height="40">{% else %}<span class="brand-mark" aria-hidden="true"><span></span></span>{% endif %}
+        <strong>{{ brand_site_name }}</strong>
+    </div>
+    <div class="branding-preview-tab">
+        {% if brand_favicon_url %}<img src="{{ brand_favicon_url }}" alt="" width="20" height="20">{% elif brand_favicon %}<img src="{% static brand_favicon %}" alt="" width="20" height="20">{% else %}<img src="{% static 'video/favicon.svg' %}" alt="" width="20" height="20">{% endif %}
+        <span>{{ brand_site_name }}</span><span class="text-muted">Browser tab</span>
+    </div>
+    <div class="hero branding-preview-hero"><p class="eyebrow">{{ site_tagline }}</p><h3>{{ home_headline }}</h3><p>{{ home_subtitle }}</p></div>
+</section>
 <form class="form-panel" method="post" enctype="multipart/form-data">
     {% csrf_token %}
     {{ form.as_p }}
     <div class="form-actions"><button type="submit" class="btn btn-primary">Save branding</button></div>
 </form>
-<form class="form-panel mt-3" method="post">
+{% if has_branding_override %}<form class="form-panel mt-3" method="post">
     {% csrf_token %}
     <p>Restore the deployment defaults for all branding fields and images.</p>
+    <label class="d-block mb-3"><input type="checkbox" name="confirm_reset" value="yes" required> Confirm restoration of all deployment defaults.</label>
     <button class="btn btn-outline-danger" type="submit" name="action" value="reset">Restore deployment defaults</button>
-</form>
+</form>{% endif %}
 {% endblock %}
