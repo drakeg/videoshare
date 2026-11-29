@@ -18,3 +18,7 @@ Optional deployment settings allow each independent VideoShare installation to u
 Remote URLs, traversal paths, and SVG uploads are intentionally unsupported. The assets are public static files, even for private portals: never place confidential content there. No database migrations or new dependencies are required.
 
 CI covers rendering and path rejection; manual browser and Docker checks remain required.
+
+## Saved appearance and reset safety
+
+Site Settings shows the currently saved header, browser tab and homepage copy. Preview reflects saved settings, not unsaved form edits. Saving displays a success message; restoring defaults requires explicit confirmation, validated on the server. The reset control is only displayed when an override exists.
