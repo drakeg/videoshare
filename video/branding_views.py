@@ -1,6 +1,7 @@
 from io import BytesIO
 
 from django import forms
+from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
 from django.http import HttpResponse, Http404
 from django.shortcuts import redirect, render
@@ -58,7 +59,11 @@ class BrandingForm(forms.Form):
 @require_http_methods(["GET", "POST"])
 def site_admin_branding(request):
     if request.method == "POST" and request.POST.get("action") == "reset":
+        if request.POST.get("confirm_reset") != "yes":
+            messages.error(request, "Confirm restoration before resetting branding.")
+            return redirect("site_admin_branding")
         SiteBranding.objects.filter(pk=1).delete()
+        messages.success(request, "Deployment branding defaults restored.")
         return redirect("site_admin_branding")
     current = SiteBranding.objects.filter(pk=1).first()
     initial = {key: getattr(current, key) for key in branding_defaults()} if current else branding_defaults()
@@ -74,8 +79,9 @@ def site_admin_branding(request):
                 elif form.cleaned_data[name] is not None:
                     setattr(row, name, form.cleaned_data[name])
             row.save()
+        messages.success(request, "Branding saved. Your changes are now live.")
         return redirect("site_admin_branding")
-    return render(request, "videos/site_admin_branding.html", {"form": form}, status=400 if request.method == "POST" else 200)
+    return render(request, "videos/site_admin_branding.html", {"form": form, "has_branding_override": current is not None}, status=400 if request.method == "POST" else 200)
 
 
 @require_GET
