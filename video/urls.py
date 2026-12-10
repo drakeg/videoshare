@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import branding_views, access_views, account_views, administration_views, bookmark_views, category_views, channel_views, community_views, discovery_views, history_views, metadata_views, notification_views, playlist_views, qa_views, reporting_views, search_views, shorts_views, subscription_views, subscriptions_feed_views, upload_views, views, watch_later_views
+from . import access_policy_views, branding_views, access_views, account_views, administration_views, bookmark_views, category_views, channel_views, community_views, discovery_views, history_views, metadata_views, notification_views, playlist_views, qa_views, reporting_views, search_views, shorts_views, subscription_views, subscriptions_feed_views, upload_views, views, watch_later_views
 
 urlpatterns = [
     path("", views.video_list, name="video_list"),
@@ -13,6 +13,7 @@ urlpatterns = [
     path("videos/<int:pk>/create-short/", shorts_views.create_short_from_long_form, name="create_short_from_long_form"),
     path("videos/<int:pk>/rerender-short/", shorts_views.rerender_short, name="rerender_short"),
     path("brand-assets/<str:kind>/", branding_views.brand_asset, name="brand_asset"),
+    path("site-admin/access-policy/", access_policy_views.site_admin_access_policy, name="site_admin_access_policy"),
     path("site-admin/settings/", branding_views.site_admin_branding, name="site_admin_branding"),
     path("site-admin/", administration_views.site_admin_dashboard, name="site_admin_dashboard"),
     path("site-admin/pilot-users/", administration_views.site_admin_pilot_users, name="site_admin_pilot_users"),

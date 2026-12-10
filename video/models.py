@@ -261,3 +261,12 @@ class SiteBranding(models.Model):
 
     class Meta:
         constraints = [models.CheckConstraint(condition=Q(id=1), name="single_site_branding")]
+
+
+class SiteAccessPolicy(models.Model):
+    id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
+    private_portal = models.BooleanField(default=False)
+    allow_public_registration = models.BooleanField(default=False)
+
+    class Meta:
+        constraints = [models.CheckConstraint(condition=Q(id=1), name="single_site_access_policy")]
