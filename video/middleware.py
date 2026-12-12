@@ -1,4 +1,5 @@
 from django.conf import settings
+from .services.access_policy import effective_access_policy
 from django.contrib.auth.views import redirect_to_login
 from django.urls import Resolver404, resolve, reverse
 
@@ -21,10 +22,7 @@ class PrivatePortalMiddleware:
         self.get_response = get_response
 
     def __call__(self, request):
-        if not settings.PRIVATE_PORTAL or request.user.is_authenticated:
-            return self.get_response(request)
-
-        if self._is_public_path(request):
+        if request.user.is_authenticated or self._is_public_path(request) or not effective_access_policy(request).private_portal:
             return self.get_response(request)
 
         return redirect_to_login(
