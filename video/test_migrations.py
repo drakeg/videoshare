@@ -1,6 +1,6 @@
 from django.db import connection
 from django.db.migrations.loader import MigrationLoader
-from django.test import SimpleTestCase, TestCase
+from django.test import TestCase
 from django.urls import reverse
 
 from .models import Video
@@ -16,7 +16,7 @@ class MigrationConfigurationTests(TestCase):
         self.assertEqual(Video.objects.count(), 0)
 
 
-class RootRouteTests(SimpleTestCase):
+class RootRouteTests(TestCase):
     def test_root_redirects_to_working_application(self):
         response = self.client.get("/")
         self.assertRedirects(response, reverse("video_list"), fetch_redirect_response=False)
