@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import readiness_views, access_policy_views, branding_views, access_views, account_views, administration_views, bookmark_views, category_views, channel_views, community_views, discovery_views, history_views, metadata_views, notification_views, playlist_views, qa_views, reporting_views, search_views, shorts_views, subscription_views, subscriptions_feed_views, upload_views, views, watch_later_views
+from . import email_policy_views, readiness_views, access_policy_views, branding_views, access_views, account_views, administration_views, bookmark_views, category_views, channel_views, community_views, discovery_views, history_views, metadata_views, notification_views, playlist_views, qa_views, reporting_views, search_views, shorts_views, subscription_views, subscriptions_feed_views, upload_views, views, watch_later_views
 
 urlpatterns = [
     path("", views.video_list, name="video_list"),
@@ -13,6 +13,7 @@ urlpatterns = [
     path("videos/<int:pk>/create-short/", shorts_views.create_short_from_long_form, name="create_short_from_long_form"),
     path("videos/<int:pk>/rerender-short/", shorts_views.rerender_short, name="rerender_short"),
     path("brand-assets/<str:kind>/", branding_views.brand_asset, name="brand_asset"),
+    path("site-admin/email-policy/", email_policy_views.site_admin_email_policy, name="site_admin_email_policy"),
     path("site-admin/readiness/", readiness_views.site_admin_readiness, name="site_admin_readiness"),
     path("site-admin/access-policy/", access_policy_views.site_admin_access_policy, name="site_admin_access_policy"),
     path("site-admin/settings/", branding_views.site_admin_branding, name="site_admin_branding"),

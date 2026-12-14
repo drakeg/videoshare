@@ -239,6 +239,7 @@ def run_pilot_preflight(settings_obj, *, profile="public", deployment=False):
             "django.core.mail.backends.console.EmailBackend",
             "django.core.mail.backends.locmem.EmailBackend",
             "django.core.mail.backends.dummy.EmailBackend",
+            "django.core.mail.backends.filebased.EmailBackend",
         )
         if email_backend in non_delivery_backends:
             results.append(
@@ -264,7 +265,7 @@ def run_pilot_preflight(settings_obj, *, profile="public", deployment=False):
                 "PASS",
                 "pilot-user-email",
                 "Pilot-user setup email delivery remains disabled.",
-                "Manual setup/reset links remain available; enable DJANGO_PILOT_USER_SETUP_EMAIL_ENABLED only after email delivery is configured.",
+                "Manual setup/reset links remain available; enable pilot email in Site Administration only after email delivery is configured.",
             )
         )
 

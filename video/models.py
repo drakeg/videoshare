@@ -270,3 +270,11 @@ class SiteAccessPolicy(models.Model):
 
     class Meta:
         constraints = [models.CheckConstraint(condition=Q(id=1), name="single_site_access_policy")]
+
+
+class SiteEmailPolicy(models.Model):
+    id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
+    enabled = models.BooleanField(default=False)
+
+    class Meta:
+        constraints = [models.CheckConstraint(condition=Q(id=1), name="single_site_email_policy")]

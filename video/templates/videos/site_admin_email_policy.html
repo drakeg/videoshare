@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Pilot email settings · {{ brand_site_name }}{% endblock %}
+{% block content %}
+<header class="page-header"><div><p class="eyebrow">Site administration / Email</p><h1>Pilot email settings</h1><p>Control optional account setup and reset email delivery.</p></div><a class="btn btn-outline-secondary" href="{% url 'site_admin_dashboard' %}">Back to administration</a></header>
+{% for message in messages %}<div class="alert alert-success" role="status">{{ message }}</div>{% endfor %}
+<section class="surface-card mb-3"><h2>Current delivery policy</h2><p>{% if enabled %}Enabled{% else %}Disabled{% endif %}</p><p>Configured sender: {{ from_address }}</p>{% if test_backend %}<p role="status">The configured backend does not deliver real email. Check deployment readiness before relying on email delivery.</p>{% endif %}<p>Manual setup links remain available. Saving does not send email or change the mail server. SMTP credentials remain deployment-managed.</p></section>
+<form class="form-panel" method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary" type="submit">Save email policy</button></form>
+{% endblock %}

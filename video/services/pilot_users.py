@@ -10,6 +10,9 @@ from django.urls import reverse
 from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_encode
 
+from video.models import SiteBranding
+from .email_policy import pilot_email_enabled
+
 User = get_user_model()
 
 PILOT_USER_SEARCH_MAX_LENGTH = 100
@@ -102,14 +105,15 @@ def password_setup_path(user):
 
 def send_pilot_user_setup_email(*, user, setup_url, purpose="setup"):
     """Send an opt-in pilot-user setup/reset link through Django's email backend."""
-    if not getattr(settings, "PILOT_USER_SETUP_EMAIL_ENABLED", False):
+    if not pilot_email_enabled():
         return "disabled"
 
     recipient = (user.email or "").strip()
     if not recipient:
         return "missing_email"
 
-    site_name = (getattr(settings, "SITE_NAME", "VideoShare") or "VideoShare").strip()
+    site_name = SiteBranding.objects.filter(pk=1).values_list("site_name", flat=True).first() or settings.SITE_NAME
+    site_name = " ".join(site_name.splitlines()).strip() or "VideoShare"
     display_name = user.get_full_name().strip() or user.username
     if purpose == "reset":
         subject = f"Reset your {site_name} password"
