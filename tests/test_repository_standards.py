@@ -29,7 +29,7 @@ class RepositoryStandardsTests(unittest.TestCase):
         self.assertIn("SQLite", detected)
         self.assertIn("Docker", detected)
         self.assertIn("Docker Compose", detected)
-        self.assertEqual(detected["Terraform"], "1.17.2")
+        self.assertEqual(detected["Terraform"], "1.17.3")
         self.assertIn("AWS target", detected)
 
     def test_badge_apply_is_idempotent(self):
