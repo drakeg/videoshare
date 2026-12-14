@@ -25,7 +25,7 @@ class RepositoryStandardsTests(unittest.TestCase):
     def test_verified_technology_detection_matches_repository_configuration(self):
         detected = {name: version for name, unused_color, unused_logo, version in badges.tech(ROOT)}
         self.assertEqual(detected["Python"], "3.15")
-        self.assertEqual(detected["Django"], "6.1.3")
+        self.assertEqual(detected["Django"], "6.1.4")
         self.assertIn("SQLite", detected)
         self.assertIn("Docker", detected)
         self.assertIn("Docker Compose", detected)
