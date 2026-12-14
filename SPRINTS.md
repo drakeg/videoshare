@@ -140,6 +140,11 @@ Centralize permission-aware creator navigation, extend it to audience, trash, up
 Staff-only Site Settings with database-backed text and bounded raster image uploads, reset to deployment defaults, private-login asset delivery, optional environment defaults, and regression coverage. See `docs/customer-brand-assets.md`. Merged in PR #308; Django and repository standards passed; manual visual QA pending.
 
 
-## Current sprint — Branding settings preview and reset protection
+## Completed sprint — Branding settings preview and reset protection
 
-Display saved logo, favicon, homepage messaging and override status. Provide explicit save/reset feedback and enforce reset confirmation server-side. Preserve staff authorization and existing deployment defaults. Regression tests added; CI and manual visual QA pending.
+Display saved logo, favicon, homepage messaging and override status. Provide explicit save/reset feedback and enforce reset confirmation server-side. Preserve staff authorization and existing deployment defaults. Merged in PR #309; Django and repository standards passed; visual QA pending.
+
+
+## Current sprint — Browser-managed access policy
+
+Superuser-only database-backed access and registration settings, confirmation, private registration validation, independent branding reset, deployment defaults and regression coverage. CI pending.

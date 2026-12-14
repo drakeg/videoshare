@@ -27,7 +27,8 @@
 | P1 | Creator workspace refresh | Reduce creator navigation and library scanning friction | Delivered in PR #306; visual QA pending |
 | P1 | Extend creator workspace | Consistent navigation across audience, recovery and upload | Delivered in PR #307; visual QA pending |
 | P1 | Browser-managed site branding | Let staff manage text and images without console access | Delivered in PR #308; visual QA pending |
-| P1 | Branding settings preview and reset protection | Reduce administrator mistakes and make current settings visible | Awaiting CI and visual QA |
+| P1 | Branding settings preview and reset protection | Reduce administrator mistakes and make current settings visible | Delivered in PR #309; visual QA pending |
+| P1 | Browser-managed access policy | Configure private portals and registration without console access | Awaiting CI |
 
 ## Prioritization rules
 

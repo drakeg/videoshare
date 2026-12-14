@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Access policy · {{ brand_site_name }}{% endblock %}
+{% block content %}
+<header class="page-header"><div><p class="eyebrow">Site administration / Access</p><h1>Portal access policy</h1><p>Manage site-wide access and account registration. Changes apply on the next request.</p></div><a class="btn btn-outline-secondary" href="{% url 'site_admin_dashboard' %}">Back to administration</a></header>
+{% for message in messages %}<div class="alert alert-success" role="status">{{ message }}</div>{% endfor %}
+<section class="surface-card mb-3"><h2>Current policy</h2><p>Portal: {% if policy.private_portal %}Sign-in required{% else %}Public{% endif %}</p><p>Registration: {% if policy.allow_public_registration %}Open{% else %}Closed{% endif %}</p><p>Existing accounts, sign-in, password recovery and administrator access are not disabled by these settings.</p></section>
+<form class="form-panel" method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary" type="submit">Save access policy</button></form>
+{% endblock %}

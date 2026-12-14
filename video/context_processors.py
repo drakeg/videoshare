@@ -5,6 +5,7 @@ from .models import Channel, SiteBranding
 from django.db.models import Case, When, Value, BooleanField
 from django.urls import reverse
 from .services.branding import brand_image_path
+from .services.access_policy import effective_access_policy
 from .services.channels import accessible_channels
 from .services.notifications import deliver_due_scheduled_upload_notifications
 
@@ -62,7 +63,8 @@ def site_branding(request):
 
 
 def registration_policy(request):
+    policy = effective_access_policy(request)
     return {
-        "public_registration_enabled": settings.ALLOW_PUBLIC_REGISTRATION,
-        "private_portal_enabled": settings.PRIVATE_PORTAL,
+        "public_registration_enabled": policy.allow_public_registration,
+        "private_portal_enabled": policy.private_portal,
     }
