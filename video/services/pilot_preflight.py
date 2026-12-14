@@ -75,7 +75,7 @@ def run_pilot_preflight(settings_obj, *, profile="public", deployment=False):
                 "WARN",
                 "site-brand",
                 "The deployment still uses the default VideoShare site name.",
-                "Set DJANGO_SITE_NAME to the customer-facing pilot brand before a branded demo.",
+                "Set the customer-facing name in Site Administration → Site Settings.",
             )
         )
     else:
@@ -103,7 +103,7 @@ def run_pilot_preflight(settings_obj, *, profile="public", deployment=False):
                 "WARN",
                 "site-message",
                 "One or more customer-facing homepage messages still use VideoShare defaults.",
-                "Set DJANGO_SITE_TAGLINE, DJANGO_HOME_HEADLINE, and DJANGO_HOME_SUBTITLE for a customer-branded demo.",
+                "Customize homepage messaging in Site Administration → Site Settings.",
             )
         )
     else:
@@ -126,7 +126,7 @@ def run_pilot_preflight(settings_obj, *, profile="public", deployment=False):
                     "PASS",
                     "private-portal",
                     "Private portal mode is enabled.",
-                    "Keep DJANGO_PRIVATE_PORTAL=true for a login-required pilot.",
+                    "Keep sign-in required in Site Administration → Access policy.",
                 )
             )
         else:
@@ -135,7 +135,7 @@ def run_pilot_preflight(settings_obj, *, profile="public", deployment=False):
                     "FAIL",
                     "private-portal",
                     "Private profile selected but private portal mode is disabled.",
-                    "Set DJANGO_PRIVATE_PORTAL=true.",
+                    "Enable sign-in required in Site Administration → Access policy.",
                 )
             )
 
@@ -145,7 +145,7 @@ def run_pilot_preflight(settings_obj, *, profile="public", deployment=False):
                     "FAIL",
                     "public-registration",
                     "Private profile selected but anonymous public registration is enabled.",
-                    "Set DJANGO_ALLOW_PUBLIC_REGISTRATION=false and provision pilot users intentionally.",
+                    "Close registration in Site Administration → Access policy and provision pilot users intentionally.",
                 )
             )
         else:
@@ -160,10 +160,10 @@ def run_pilot_preflight(settings_obj, *, profile="public", deployment=False):
     else:
         results.append(
             _result(
-                "PASS",
+                "FAIL" if private_portal else "PASS",
                 "access-profile",
-                "Public pilot profile selected.",
-                "Use --profile private for a login-required customer portal check.",
+                "Public profile selected but the portal requires sign-in." if private_portal else "Public portal access is enabled.",
+                "Select the matching profile or review Site Administration → Access policy.",
             )
         )
 

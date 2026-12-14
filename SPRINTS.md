@@ -145,6 +145,11 @@ Staff-only Site Settings with database-backed text and bounded raster image uplo
 Display saved logo, favicon, homepage messaging and override status. Provide explicit save/reset feedback and enforce reset confirmation server-side. Preserve staff authorization and existing deployment defaults. Merged in PR #309; Django and repository standards passed; visual QA pending.
 
 
-## Current sprint — Browser-managed access policy
+## Completed sprint — Browser-managed access policy
 
-Superuser-only database-backed access and registration settings, confirmation, private registration validation, independent branding reset, deployment defaults and regression coverage. CI pending.
+Superuser-only database-backed access and registration settings, confirmation, private registration validation, independent branding reset, deployment defaults and regression coverage. Merged in PR #311.
+
+
+## Current sprint — Effective deployment readiness
+
+Use saved branding and access policy for CLI and staff-only browser checks. Preserve read-only behavior, report profile mismatches, and add regression coverage. CI pending.

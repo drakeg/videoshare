@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Deployment readiness · {{ brand_site_name }}{% endblock %}
+{% block content %}
+<header class="page-header"><div><p class="eyebrow">Site administration / Readiness</p><h1>Deployment readiness</h1><p>Review active portal settings and infrastructure safeguards. This check never changes configuration.</p></div><a class="btn btn-outline-secondary" href="{% url 'site_admin_dashboard' %}">Back to administration</a></header>
+<form class="form-panel mb-4" method="get">
+    <label for="readiness-profile">Portal profile</label>
+    <select id="readiness-profile" name="profile" class="form-select"><option value="private"{% if profile == "private" %} selected{% endif %}>Private</option><option value="public"{% if profile == "public" %} selected{% endif %}>Public</option></select>
+    <label class="d-block my-3"><input type="checkbox" name="deployment" value="yes"{% if deployment %} checked{% endif %}> Include production HTTPS and cookie checks</label>
+    <button class="btn btn-primary" type="submit">Run checks</button>
+</form>
+{% if unavailable %}
+<p role="alert">Readiness unavailable. Check database connectivity and migrations.</p>
+{% else %}
+<section class="surface-card" aria-labelledby="readiness-results">
+<h2 id="readiness-results">Results</h2>
+<p role="status">{{ counts.PASS }} passed · {{ counts.WARN }} warnings · {{ counts.FAIL }} failures</p>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col">Finding and next step</th></tr></thead><tbody>
+{% for result in results %}<tr><td>{{ result.status }}</td><th scope="row">{{ result.code }}</th><td>{{ result.message }}<p class="text-muted mb-0">{{ result.guidance }}</p></td></tr>{% endfor %}
+</tbody></table></div>
+</section>
+{% endif %}
+{% endblock %}

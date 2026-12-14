@@ -3,7 +3,10 @@ from types import SimpleNamespace
 
 from django.core.management import call_command
 from django.core.management.base import CommandError
-from django.test import SimpleTestCase, override_settings
+from django.test import SimpleTestCase, TestCase, override_settings
+from django.contrib.auth import get_user_model
+from django.urls import reverse
+from .models import SiteAccessPolicy, SiteBranding
 
 from .services.pilot_preflight import run_pilot_preflight
 
@@ -161,7 +164,7 @@ class PilotPreflightServiceTests(SimpleTestCase):
         self.assertEqual(self.statuses(results)["pilot-user-email"], "PASS")
 
 
-class PilotCheckCommandTests(SimpleTestCase):
+class PilotCheckCommandTests(TestCase):
     @override_settings(
         SECRET_KEY="a-unique-secret-key-that-is-long-enough-for-tests",
         ALLOWED_HOSTS=["localhost"],
@@ -229,3 +232,35 @@ class PilotCheckCommandTests(SimpleTestCase):
         )
 
         self.assertIn("passed with no warnings", out.getvalue())
+
+
+@override_settings(SECRET_KEY="readiness-test-key", ALLOWED_HOSTS=["testserver"], PRIVATE_PORTAL=False, ALLOW_PUBLIC_REGISTRATION=True, SITE_NAME="VideoShare", DEBUG=True, MONETIZATION_PAYMENT_PROVIDER="sandbox")
+class EffectiveReadinessTests(TestCase):
+    def setUp(self):
+        SiteAccessPolicy.objects.create(private_portal=True, allow_public_registration=False)
+        SiteBranding.objects.create(site_name="Acme", tagline="Learn together", headline="Training", subtitle="Customer learning videos")
+
+    def test_command_uses_database_overrides(self):
+        out = StringIO()
+        call_command("pilot_check", profile="private", stdout=out)
+        for code in ("site-brand", "site-message", "private-portal", "public-registration"):
+            self.assertIn("[PASS] " + code, out.getvalue())
+        self.assertEqual(SiteAccessPolicy.objects.count(), 1)
+        self.assertEqual(SiteBranding.objects.count(), 1)
+
+    def test_public_profile_rejects_private_portal(self):
+        with self.assertRaises(CommandError):
+            call_command("pilot_check", profile="public", stdout=StringIO())
+
+    def test_browser_readiness_is_staff_only(self):
+        user = get_user_model().objects.create_user("viewer")
+        self.client.force_login(user)
+        url = reverse("site_admin_readiness")
+        self.assertEqual(self.client.get(url).status_code, 302)
+        staff = get_user_model().objects.create_user("staff", is_staff=True)
+        self.client.force_login(staff)
+        response = self.client.get(url)
+        self.assertContains(response, "Acme")
+        self.assertContains(response, "Private portal mode is enabled.")
+        self.assertNotContains(response, "readiness-test-key")
+        self.assertEqual(self.client.post(url).status_code, 405)

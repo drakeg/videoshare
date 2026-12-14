@@ -1,7 +1,7 @@
-from django.conf import settings
+from django.db import DatabaseError
 from django.core.management.base import BaseCommand, CommandError
 
-from video.services.pilot_preflight import run_pilot_preflight
+from video.services.effective_preflight import check_effective_readiness
 
 
 class Command(BaseCommand):
@@ -23,11 +23,10 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         profile = options["profile"]
         deployment = options["deployment"]
-        results = run_pilot_preflight(
-            settings,
-            profile=profile,
-            deployment=deployment,
-        )
+        try:
+            results = check_effective_readiness(profile=profile, deployment=deployment)
+        except DatabaseError as exc:
+            raise CommandError("Readiness unavailable: check database connectivity and migrations.") from exc
 
         self.stdout.write(
             f"Pilot preflight: profile={profile} deployment={'yes' if deployment else 'no'}"
