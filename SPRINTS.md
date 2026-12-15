@@ -150,6 +150,11 @@ Display saved logo, favicon, homepage messaging and override status. Provide exp
 Superuser-only database-backed access and registration settings, confirmation, private registration validation, independent branding reset, deployment defaults and regression coverage. Merged in PR #311.
 
 
-## Current sprint — Effective deployment readiness
+## Completed sprint — Effective deployment readiness
 
-Use saved branding and access policy for CLI and staff-only browser checks. Preserve read-only behavior, report profile mismatches, and add regression coverage. CI pending.
+Use saved branding and access policy for CLI and staff-only browser checks. Preserve read-only behavior, report profile mismatches, and add regression coverage. Merged in PR #314; Django and repository standards passed.
+
+
+## Current sprint — Browser-managed pilot email policy
+
+Superuser-only database toggle, effective delivery and readiness checks, customer branding in setup emails, and regression coverage. CI pending.

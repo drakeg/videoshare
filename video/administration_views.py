@@ -1,7 +1,7 @@
 from urllib.parse import urlencode
 import csv
 
-from django.conf import settings
+from .services.email_policy import pilot_email_enabled
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
@@ -53,7 +53,7 @@ def site_admin_dashboard(request):
 
 
 def _pilot_user_context(request, *, form=None, import_form=None, setup_user=None, setup_url=None, setup_heading=None, setup_description=None, email_delivery_status=None):
-    email_enabled = getattr(settings, "PILOT_USER_SETUP_EMAIL_ENABLED", False)
+    email_enabled = pilot_email_enabled()
     (
         pilot_users,
         pilot_user_query,
@@ -83,7 +83,7 @@ def _pilot_user_context(request, *, form=None, import_form=None, setup_user=None
 
 @staff_member_required
 def site_admin_pilot_users(request):
-    email_enabled = getattr(settings, "PILOT_USER_SETUP_EMAIL_ENABLED", False)
+    email_enabled = pilot_email_enabled()
     form = PilotUserProvisioningForm(
         request.POST or None,
         email_delivery_enabled=email_enabled,

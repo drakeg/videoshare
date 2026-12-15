@@ -1,6 +1,7 @@
 from django.conf import settings
 from video.models import SiteBranding
 from video.services.access_policy import effective_access_policy
+from video.services.email_policy import pilot_email_enabled
 from video.services.pilot_preflight import run_pilot_preflight
 
 
@@ -8,6 +9,7 @@ class EffectiveSettings:
     """Read-only overlay; do not mutate process-wide Django settings."""
 
     def __init__(self):
+        self.PILOT_USER_SETUP_EMAIL_ENABLED = pilot_email_enabled()
         policy = effective_access_policy()
         self.PRIVATE_PORTAL = policy.private_portal
         self.ALLOW_PUBLIC_REGISTRATION = policy.allow_public_registration
